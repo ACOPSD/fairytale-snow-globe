@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#1e130e" />
+  <title>冬日暖梦 · 圣诞童话水晶球</title>
+  <script type="module" crossorigin src="./assets/index-waQ7Q6j8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrzdV2yq.css">
+</head>
+<body data-theme="night">
+  <!-- Ambient warm bokeh backdrop behind the 3D canvas -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="bokeh b1"></span>
+    <span class="bokeh b2"></span>
+    <span class="bokeh b3"></span>
+    <span class="bokeh b4"></span>
+  </div>
+
+  <!-- 3D WebGL Snow Globe Stage -->
+  <div id="stage-wrap">
+    <canvas id="stage"></canvas>
+  </div>
+
+  <!-- Bedside Knitted Pom-Pom Pull Cord (Day/Dusk <-> Cozy Fireplace Night) -->
+  <button id="pull-cord" class="pull-cord" type="button" aria-label="拉绳切换暮色与暖夜" title="拉一拉切换暮色 / 暖夜">
+    <span class="cord-string"></span>
+    <span class="cord-bead"></span>
+    <span class="cord-pom">
+      <span class="pom-shine"></span>
+    </span>
+    <span class="cord-tag" id="cord-tag">拉绳换光</span>
+  </button>
+
+  <!-- Minimal Storybook Top Header -->
+  <header class="top-header">
+    <div class="crest">
+      <span class="crest-line"></span>
+      <span class="crest-badge" id="recipient-badge">圣诞童话八音盒</span>
+      <span class="crest-line"></span>
+    </div>
+    <h1 class="main-title">Merry Christmas</h1>
+    <p class="wish-line" id="wish-line">愿雪落满枝头时，总有一盏暖灯为你亮着</p>
+  </header>
+
+  <!-- Cute Interactive Speech Callout -->
+  <div id="callout" class="callout" aria-live="polite"></div>
+
+  <!-- Subtle Interactive Guide -->
+  <div id="guide-pill" class="guide-pill">
+    拖动旋转 360° · 轻点小兔子、小熊、烟囱、小火车或树屋门发现彩蛋
+  </div>
+
+  <!-- Bottom Tactile Toy Control Dock -->
+  <nav class="toy-dock" aria-label="水晶球互动控制">
+    <button id="btn-wind" class="toy-btn primary" type="button">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="12" r="4.2"/>
+          <path d="M12.2 12H21"/>
+          <path d="M18 12v3"/>
+          <path d="M21 12v2.4"/>
+        </svg>
+      </span>
+      <span class="btn-label">拧发条</span>
+      <span class="wind-meter"><span id="wind-fill"></span></span>
+    </button>
+
+    <button id="btn-shake" class="toy-btn" type="button">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>
+          <path d="M9.5 5.5 12 8l2.5-2.5M9.5 18.5 12 16l2.5 2.5"/>
+        </svg>
+      </span>
+      <span class="btn-label">摇一摇</span>
+    </button>
+
+    <button id="btn-letter" class="toy-btn" type="button">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+          <path d="m4 7 8 6 8-6"/>
+        </svg>
+      </span>
+      <span class="btn-label">圣诞信笺</span>
+    </button>
+
+    <button id="btn-postcard" class="toy-btn" type="button">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+          <circle cx="9" cy="10" r="1.8"/>
+          <path d="m21 16-5.2-5.2a1.4 1.4 0 0 0-2 0L6 18.5"/>
+        </svg>
+      </span>
+      <span class="btn-label">存明信片</span>
+    </button>
+
+    <button id="btn-audio" class="toy-btn icon-only" type="button" aria-label="开启或关闭声音" title="声音开关">
+      <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+      </svg>
+      <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+        <path d="m22 9-6 6M16 9l6 6"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Wax-Sealed Fairytale Letter Modal -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-heading" hidden>
+    <div class="letter-card">
+      <button id="letter-close" class="letter-close" type="button" aria-label="关闭信笺">×</button>
+
+      <div class="letter-inner">
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M15.5 14c-1.5-5.5-0.2-9 2-9.2 1.8-0.2 2.4 3.4 2.2 8.2" stroke="#fbe6c8" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M24.5 14c1.5-5.5 0.2-9-2-9.2-1.8-0.2-2.4 3.4-2.2 8.2" stroke="#fbe6c8" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="7.2" stroke="#fbe6c8" stroke-width="1.8"/>
+            <circle cx="17.5" cy="20" r="1.1" fill="#fbe6c8"/>
+            <circle cx="22.5" cy="20" r="1.1" fill="#fbe6c8"/>
+            <path d="M18.6 23.2c0.8 0.8 2 0.8 2.8 0" stroke="#fbe6c8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="letter-kicker">FROM THE SNOW GLOBE TREEHOUSE</p>
+        <h2 id="letter-heading" class="letter-to">亲爱的你：</h2>
+
+        <div class="letter-body" id="letter-body">
+          雪花落在松枝上的时候，<br/>
+          树屋的小暖灯也刚好亮了起来。<br/>
+          小白兔提着灯笼在雪地里等你，<br/>
+          小熊端着刚热好的棉花糖可可，<br/>
+          红色小火车载着一整年的好运气，<br/>
+          正绕着圣诞树叮当向你开来。<br/><br/>
+          愿这个冬天有人陪你踩雪、听风、喝热饮，<br/>
+          愿所有温柔的小确幸，都轻轻落进你的怀里。
+        </div>
+
+        <div class="letter-sign-row">
+          <span class="letter-date">Merry Christmas 2026</span>
+          <span class="letter-from" id="letter-from">—— 来自雪夜树屋的小兔与小熊</span>
+        </div>
+
+        <div class="letter-actions">
+          <button id="btn-toggle-custom" class="letter-btn ghost" type="button">✨ 定制专属链接送给 TA</button>
+          <button id="btn-letter-postcard" class="letter-btn solid" type="button">保存圣诞明信片</button>
+        </div>
+
+        <!-- Inline Personalization Drawer -->
+        <form id="custom-form" class="custom-form" hidden>
+          <div class="field-row">
+            <label for="input-to">收件人称呼</label>
+            <input id="input-to" type="text" maxlength="16" placeholder="例如：小兔几 / 阿晴" />
+          </div>
+          <div class="field-row">
+            <label for="input-msg">专属圣诞祝福</label>
+            <textarea id="input-msg" rows="3" maxlength="180" placeholder="写下你想送给 TA 的温暖话语…"></textarea>
+          </div>
+          <div class="field-row">
+            <label for="input-from">署名（可选）</label>
+            <input id="input-from" type="text" maxlength="20" placeholder="例如：一直陪着你的某某" />
+          </div>
+          <div class="custom-submit-row">
+            <button type="submit" class="letter-btn solid">应用并复制专属链接</button>
+          </div>
+          <p id="copy-status" class="copy-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
